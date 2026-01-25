@@ -8,6 +8,18 @@ require __DIR__ . '/vendor/autoload.php';
 use Dompdf\Dompdf;
 use Dompdf\Options;
 
+
+function clean($data) {
+  return htmlspecialchars(trim($data), ENT_QUOTES, 'UTF-8');
+}
+
+$nom = isset($_POST['nom']) ? clean($_POST['nom']) : '';
+$prenom = isset($_POST['prenom']) ? clean($_POST['prenom']) : '';
+
+if ($nom === '' || $prenom === '') {
+  die("Champs obligatoires manquants");
+}
+
 $options = new Options();
 $options->set('isRemoteEnabled', true);
 $dompdf = new Dompdf($options);
