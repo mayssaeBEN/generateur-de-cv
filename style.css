@@ -1,0 +1,68 @@
+/* ============================================================
+   STYLE DU GÉNÉRATEUR DE CV (COMPATIBLE DOMPDF)
+   Note : On utilise 'float' au lieu de 'flex' car Dompdf 
+   ne supporte pas encore pleinement le Flexbox.
+   ============================================================ */
+
+/* Conteneur principal du CV */
+.cv {
+    width: 100%;
+    min-height: 600px;
+    background: #f5f1ed; /* Couleur de fond crème (Preview) */
+    border-radius: 8px;
+    overflow: hidden;
+    display: block; 
+    font-family: Arial, sans-serif;
+}
+
+/* Colonne de gauche (Barre latérale rose) */
+.cv .left {
+    width: 30%;
+    background: #b39090; /* Couleur rose identifiée dans le projet */
+    padding: 20px;
+    float: left; /* Aligne les colonnes côte à côte pour le rendu PDF */
+    min-height: 600px;
+    box-sizing: border-box; /* Inclut le padding dans la largeur totale */
+}
+
+/* Colonne de droite (Contenu principal) */
+.cv .right {
+    width: 70%;
+    background: #f5f1ed;
+    padding: 30px;
+    float: left;
+    min-height: 600px;
+    box-sizing: border-box;
+}
+
+/* Clearfix : Empêche l'effondrement du conteneur parent dû aux éléments flottants */
+.cv::after {
+    content: "";
+    clear: both;
+    display: table;
+}
+
+/* --- Typographie et Mise en forme --- */
+
+/* Titres de sections (Contact, Compétences, etc.) */
+.cv h3 {
+    margin-top: 20px;
+    border-bottom: 1px solid #333; /* Ligne de séparation sous le titre */
+    padding-bottom: 5px;
+    color: #333;
+}
+
+/* Listes à puces (Compétences et Langues) */
+.cv ul {
+    padding-left: 18px; /* Retrait conforme à la maquette */
+    margin: 10px 0;
+}
+
+.cv li {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+@page {
+    size: A4;
+    margin: 20mm;
+}
